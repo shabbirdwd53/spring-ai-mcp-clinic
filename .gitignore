@@ -1,0 +1,17 @@
+# build output
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# private production notes (not part of the code repo)
+01-video-plan.md
+03-script.md
+
+# local secrets
+.env

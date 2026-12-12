@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: clinic-mcp-server
+  datasource:
+    url: jdbc:h2:mem:clinic;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+  ai:
+    mcp:
+      server:
+        name: citycare-clinic
+        version: 1.0.0
+        type: SYNC
+        protocol: STREAMABLE          # Streamable HTTP at /mcp (stateful: supports elicitation + progress)
+        request-timeout: 5m           # how long the server waits for the client, e.g. a human filling the booking form (default 20s)
+        instructions: >
+          CityCare Clinics (Mumbai: Andheri, Bandra, Powai). Help patients find doctors and book,
+          view or cancel appointments. Always check available_slots before booking.
+          Never give medical advice; for emergencies tell the user to call 108.

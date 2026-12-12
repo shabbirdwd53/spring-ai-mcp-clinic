@@ -1,0 +1,16 @@
+# Run with: java -jar clinic-mcp-server.jar --spring.profiles.active=stdio
+# STDIO means stdout is the protocol channel, so nothing else may print to it.
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  ai:
+    mcp:
+      server:
+        stdio: true
+
+logging:
+  threshold:
+    console: OFF
+  file:
+    name: ${java.io.tmpdir}/clinic-mcp-stdio.log
